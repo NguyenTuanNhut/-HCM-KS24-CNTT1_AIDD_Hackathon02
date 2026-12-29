@@ -1,9 +1,9 @@
 # PHIẾU NỘP BÀI – HACKATHON 01
 
 - **Mã đề:** 02
-- **Họ và tên:**Nguyễn Tuấn Nhựt
+- **Họ và tên:** Nguyễn Tuấn Nhựt
 - **Lớp:** CNTT2
-- **Link repository GitHub:**
+- **Link repository GitHub:** https://github.com/NguyenTuanNhut/-HCM-KS24-CNTT1_AIDD_Hackathon02
 - **Hệ điều hành:** Windows
 - **Phiên bản Java, Node.js:** Java 21.0.12.1 (Gradle toolchain Java 17), Node.js v24.18.1
 
