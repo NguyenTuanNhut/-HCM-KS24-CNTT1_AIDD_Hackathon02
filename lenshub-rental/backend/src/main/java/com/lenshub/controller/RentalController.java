@@ -2,6 +2,7 @@ package com.lenshub.controller;
 
 import com.lenshub.dto.CreateRentalRequest;
 import com.lenshub.dto.ExtendRentalRequest;
+import com.lenshub.dto.ReturnRentalRequest;
 import com.lenshub.model.Rental;
 import com.lenshub.service.RentalService;
 import java.util.List;
@@ -32,6 +33,13 @@ public class RentalController {
     return rentalService.getRentalDetail(id);
   }
 
+  @GetMapping("/report")
+  public Map<String, Object> getReturnReport(
+      @RequestParam(required = false) String from,
+      @RequestParam(required = false) String to) {
+    return rentalService.getReturnReport(from, to);
+  }
+
   @PostMapping
   public ResponseEntity<Map<String, Rental>> createRental(@RequestBody CreateRentalRequest request) {
     Rental created = rentalService.createRental(request);
@@ -49,5 +57,12 @@ public class RentalController {
       @RequestBody(required = false) ExtendRentalRequest request) {
     String newEndDate = request != null ? request.getNewEndDate() : null;
     return rentalService.extendRental(id, newEndDate);
+  }
+
+  @PostMapping("/{id}/return")
+  public Map<String, Rental> returnRental(
+      @PathVariable Long id,
+      @RequestBody(required = false) ReturnRentalRequest request) {
+    return Map.of("rental", rentalService.returnRental(id, request));
   }
 }
